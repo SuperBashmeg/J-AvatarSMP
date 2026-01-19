@@ -1,0 +1,22 @@
+{
+	"required": true,
+	"package": "net.nebulabyte.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+      "CobwebMixin",
+      "EnchantmentValidityMixin",
+      "MaceEnchantMixin",
+      "EnderPearlMixin",
+      "CraftingScreenHandlerMixin",
+      "CraftingResultSlotMixin",
+      "LivingEntityMixin",
+      "MaceItemMixin",
+      "CrafterBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

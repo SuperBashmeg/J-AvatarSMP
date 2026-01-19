@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "j_avatarsmp",
+	"version": "${version}",
+	"name": "J-Avatar SMP",
+	"description": "Mod For Joost SMP",
+	"authors": [
+		"Bashmeg"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/j_avatarsmp/icon.png",
+	"environment": "*",
+    "custom": {
+      "cardinal-components": [
+        "j_avatarsmp:skill"
+      ]
+    },
+	"entrypoints": {
+        "cardinal-components": [
+          "net.nebulabyte.components.MyComponents"
+        ],
+		"main": [
+          "net.nebulabyte.J_AvatarSMP"
+		]
+	},
+	"mixins": [
+		"j_avatarsmp.mixins.json",
+		{
+			"config": "j_avatarsmp.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.1",
+        "cardinal-components-base": ">=6.1.3",
+        "cardinal-components-entity": ">=6.1.3",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

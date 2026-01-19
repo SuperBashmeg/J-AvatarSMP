@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#EC",
+    "NKN",
+    "STW"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:zombie_head"
+    },
+    "E": {
+      "item": "minecraft:enchanted_golden_apple"
+    },
+    "C": {
+      "item": "minecraft:creeper_head"
+    },
+    "N": {
+      "item": "minecraft:netherite_block"
+    },
+    "K": {
+      "item": "minecraft:nether_star"
+    },
+    "S": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "T": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "W": {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  },
+  "result": {
+    "id": "j_avatarsmp:soul",
+    "count": 1
+  }
+}
