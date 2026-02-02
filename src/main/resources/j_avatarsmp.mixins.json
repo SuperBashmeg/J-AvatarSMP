@@ -11,7 +11,9 @@
       "CraftingResultSlotMixin",
       "LivingEntityMixin",
       "MaceItemMixin",
-      "CrafterBlockMixin"
+      "CrafterBlockMixin",
+      "SmithingScreenHandlerMixin",
+      "RecipeManagerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

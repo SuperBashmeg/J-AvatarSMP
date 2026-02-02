@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 public class J_AvatarSMP implements ModInitializer {
 	public static final String MOD_ID = "j_avatarsmp";
+    public static final String VERSION = "1.21.1-1.1.6";
 
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.

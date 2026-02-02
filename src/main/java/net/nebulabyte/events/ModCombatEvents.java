@@ -1,6 +1,7 @@
 package net.nebulabyte.events;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
@@ -30,9 +31,17 @@ public class ModCombatEvents {
                 (LivingEntity target, DamageSource source, float base, float dealt, boolean blocked) -> {
 
 //                    if (!(source.getAttacker() instanceof PlayerEntity player)) return;
-                    LivingEntity attacker = (LivingEntity)source.getAttacker();
+                    // 1. Get the attacker as a generic Entity first
+                    Entity rawAttacker = source.getAttacker();
+
+                    // 2. Safely check if it is a LivingEntity (and not null)
+                    if (!(rawAttacker instanceof LivingEntity)) {
+                        return; // Exit if the attacker isn't living (e.g., an arrow, potion, or null)
+                    }
+
+                    // 3. Now it is safe to cast
+                    LivingEntity attacker = (LivingEntity) rawAttacker;
                     //check if attacker exist
-                    if (attacker == null) { return; }
                     ItemStack stack = attacker.getMainHandStack();
                     if (stack.getItem() == Items.MACE) {
                         if (!blocked && dealt > 1 && attacker instanceof PlayerEntity player_attacker) {

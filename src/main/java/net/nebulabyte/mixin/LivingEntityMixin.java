@@ -9,8 +9,22 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import static net.nebulabyte.components.MyComponents.SKILL;
+
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
+
+    // This method is called by Milk, Totems, and some commands
+    @Inject(method = "clearStatusEffects", at = @At("TAIL"))
+    private void restorePermaEffects(CallbackInfoReturnable<Boolean> info) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+
+        if (entity instanceof PlayerEntity) {
+            SKILL.get(entity).update_attributes_based_on_skill();
+        }
+
+    }
+
 
     @Inject(method = "canHaveStatusEffect", at = @At("HEAD"), cancellable = true)
     private void preventStatusEffect(StatusEffectInstance effect, CallbackInfoReturnable<Boolean> cir) {

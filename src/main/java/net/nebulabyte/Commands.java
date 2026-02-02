@@ -111,6 +111,34 @@ public class Commands {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            dispatcher.register(CommandManager.literal("get_mace_amount")
+                    .requires(source -> source.hasPermissionLevel(2))
+                    .executes(context -> {
+                        MaceLimitData data = MaceLimitData.getServerState(context.getSource().getWorld());
+                        int totalMaces = data.getCount();
+                        context.getSource().sendFeedback(
+                                () -> Text.literal("Total Maces Crafted: " + totalMaces),
+                                false
+                        );
+                        return 1;
+                    })
+            );
+        });
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            dispatcher.register(CommandManager.literal("avatar_version")
+                    .executes(context -> {
+                        PlayerEntity player = context.getSource().getPlayer();
+                        if (player == null) {
+                            return 0;
+                        }
+                        player.sendMessage(Text.literal("Avatar SMP Mod Version: " + J_AvatarSMP.VERSION), false);
+                        return 1;
+                    })
+            );
+        });
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(CommandManager.literal("test_random")
                     .requires(source -> source.hasPermissionLevel(2))
                             .then(CommandManager.argument("iterations", IntegerArgumentType.integer(1))

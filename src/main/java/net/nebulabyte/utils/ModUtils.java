@@ -2,9 +2,11 @@ package net.nebulabyte.utils;
 
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.nebulabyte.Skill;
+import net.nebulabyte.config.WorldConfig;
 
 import static net.nebulabyte.components.MyComponents.SKILL;
 
@@ -13,6 +15,15 @@ public class ModUtils {
         var players = server.getPlayerManager().getPlayerList();
         if (players.isEmpty()) {
             return;
+        }
+        var alivePlayers = new java.util.ArrayList<ServerPlayerEntity>();
+        for (ServerPlayerEntity player : players) {
+            if (!player.isDead()) {
+                alivePlayers.add(player);
+            }
+        }
+        if (WorldConfig.get().onlyAlivePlayersCanGetAvatar && !alivePlayers.isEmpty()) {
+            players = alivePlayers;
         }
 
         int randomIndex = (int) (Math.random() * players.size());

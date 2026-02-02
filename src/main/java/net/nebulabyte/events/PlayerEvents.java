@@ -6,45 +6,46 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.Identifier;
 import net.nebulabyte.J_AvatarSMP;
 import net.nebulabyte.Skill;
 import net.nebulabyte.config.WorldConfig;
 import net.nebulabyte.utils.ModUtils;
 
+import java.util.List;
+
 import static net.nebulabyte.components.MyComponents.SKILL;
 
 public class PlayerEvents {
     public static void register() {
-        ServerPlayConnectionEvents.JOIN.register((ServerPlayNetworkHandler handler, PacketSender sender, MinecraftServer server) -> {
-            // Get the player who joined
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayerEntity player = handler.getPlayer();
-            var recipeId = net.minecraft.util.Identifier.of(J_AvatarSMP.MOD_ID, "soul_recipe");
-            var recipeEntry = server.getRecipeManager().get(recipeId);
 
-            if (recipeEntry.isPresent()) {
-                // Unlock it
-                if (WorldConfig.get().enableSoulCrafting) handler.player.unlockRecipes(java.util.List.of(recipeEntry.get()));
-            } else {
-                // If this prints, your JSON file is broken or named wrong
-                System.out.println("ERROR: Could not find recipe: " + recipeId);
-            }
-            if (SKILL.get(player).getSkill() == Skill.None) {
+            // 1. Handle Soul Crafting Recipe
+            var soulRecipeId = Identifier.of(J_AvatarSMP.MOD_ID, "soul_recipe");
+            server.getRecipeManager().get(soulRecipeId).ifPresent(recipe -> {
+                if (WorldConfig.get().enableSoulCrafting) {
+                    player.unlockRecipes(List.of(recipe));
+                }
+            });
+
+            // 2. Skill Logic
+            var playerSkill = SKILL.get(player);
+            if (playerSkill.getSkill() == Skill.None) {
                 ModUtils.giveRandomSkill(player);
+            } else {
+                J_AvatarSMP.LOGGER.info("{} joined! Skill: {}",
+                        player.getName().getString(),
+                        playerSkill.getSkill().name());
             }
-            else {
-                J_AvatarSMP.LOGGER.info(player.getName().getString() + " has joined the server!, existing skill: " + SKILL.get(player).getSkill().name());
-            }
-            SKILL.get(player).update_attributes_based_on_skill();
+
+            playerSkill.update_attributes_based_on_skill();
         });
 
-        ServerPlayerEvents.AFTER_RESPAWN.register((ServerPlayerEntity oldPlayer, ServerPlayerEntity newPlayer, boolean alive) -> {
-            // 'alive' is true if they returned from the End, false if they actually died and respawned
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             if (!alive) {
                 SKILL.get(newPlayer).update_attributes_based_on_skill();
-                System.out.println(newPlayer.getName().getString() + " has respawned after death.");
-
-                // Example: Give them a starter item on respawn
-                // newPlayer.giveItemStack(new ItemStack(Items.APPLE));
+                System.out.println(newPlayer.getName().getString() + " respawned.");
             }
         });
     }

@@ -25,21 +25,21 @@ public class CobwebMixin {
 		if (entity instanceof PlayerEntity player) {
             if (SKILL.get(player).getSkill() == Skill.Agility) {
                 Vec3d vec3d = new Vec3d(Math.min(0.25* WorldConfig.get().agilityCobwebHorizontalSpeedMultiplier,
-                       0.25* WorldConfig.get().agilityMaxCobwebHorizontalSpeedMultiplier),
-                        Math.min(0.25* WorldConfig.get().agilityCobwebVerticalSpeedMultiplier,
+                       WorldConfig.get().agilityMaxCobwebHorizontalSpeedMultiplier),
+                        Math.min(0.25 * WorldConfig.get().agilityCobwebVerticalSpeedMultiplier,
                                 WorldConfig.get().agilityMaxCobwebVerticalSpeedMultiplier),
                         Math.min(0.25* WorldConfig.get().agilityCobwebHorizontalSpeedMultiplier,
-                                0.25* WorldConfig.get().agilityMaxCobwebHorizontalSpeedMultiplier));
+                                WorldConfig.get().agilityMaxCobwebHorizontalSpeedMultiplier));
                 entity.slowMovement(state, vec3d);
                 ci.cancel();
             }
             else if (SKILL.get(player).getSkill() == Skill.Avatar) {
                 Vec3d vec3d = new Vec3d(Math.min(0.25* WorldConfig.get().avatarCobwebHorizontalSpeedMultiplier,
-                        0.25* WorldConfig.get().avatarMaxCobwebHorizontalSpeedMultiplier),
+                        WorldConfig.get().avatarMaxCobwebHorizontalSpeedMultiplier),
                         Math.min(0.25* WorldConfig.get().avatarCobwebVerticalSpeedMultiplier,
                                 WorldConfig.get().avatarMaxCobwebVerticalSpeedMultiplier),
                         Math.min(0.25* WorldConfig.get().avatarCobwebHorizontalSpeedMultiplier,
-                                0.25* WorldConfig.get().avatarMaxCobwebHorizontalSpeedMultiplier));
+                                WorldConfig.get().avatarMaxCobwebHorizontalSpeedMultiplier));
                 entity.slowMovement(state, vec3d);
                 ci.cancel();
             }

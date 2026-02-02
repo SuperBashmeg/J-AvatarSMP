@@ -10,6 +10,8 @@ public class WorldConfig {
     public boolean enableSpeedEffect = false;
     public boolean enableStrengthEffect = false;
     public boolean enableSoulCrafting = true;
+    public boolean onlyAlivePlayersCanGetAvatar = true;
+    public boolean enableNetheriteArmor = false;
 
 
     public String _comment_Skills = "All skill values are additive bonuses applied on top of base player stats. So for example +0.025 speed means base speed + 0.025";
